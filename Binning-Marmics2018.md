@@ -20,6 +20,11 @@ Example for library `909_A`:
 
 MetaBat uses tetranucleotide frequencies and abundance information (as inferred from read coverage of each contig) to automatically group your contigs into separate bins.
 
+**0. Create links to your input files**
+
+`ln -s path-to/909_A.bam ./909_A.bam`
+`ln -s path-to/scaffolds.fasta ./909_A.fasta`
+
 **1. create depth file:**
 
 This file provides coverage information of each contig to the binning tool. To create this file run the following 3 commands:
@@ -37,7 +42,7 @@ This file provides coverage information of each contig to the binning tool. To c
 
 To run the binning tool, using the depth file `909_A.depth.txt` that you have created in step 1, run:
 
-    metabat2 -i ../909_A.119322/scaffolds.fasta -a 909_A.depth.txt -o 909_A.metabat -t 10 -m 1500 --unbinned
+    metabat2 -i 909_A.fasta -a 909_A.depth.txt -o 909_A.metabat -t 10 -m 1500 -v --unbinned
 
 `-i` your input assembly file
 
@@ -46,6 +51,8 @@ To run the binning tool, using the depth file `909_A.depth.txt` that you have cr
 `-t` number of CPUs
 
 `-m` minimum contig length
+
+`-v` verbose mode
 
 
 **3. extract contig names from created bin for visualization with gbtools**

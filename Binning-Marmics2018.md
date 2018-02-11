@@ -2,12 +2,18 @@ During the assembly session we have produced a mapping file with all reads align
 
 ## Visualization of your assembly
 
-To visualize the assembly we have created in a coverage-GC plot, we will use [gblite](https://kbseah.github.io/gbtlite/).
---> see differences between pure symbiont and mix
+Visualization of your assembly helps you to understand how complex your community is and to get an overview of the basic parameters that might help you to tease apart your genomes of interest
 
-Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/)
+**1. Coverage-GC plot** 
+
+To visualize the assembly we have created in a coverage-GC plot, we will use [gblite](https://kbseah.github.io/gbtlite/).
+--> you need the coverage statistics file that you have produced `909_A.covstats.txt`
+
+**2. Contig connectivity**
+
+Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/) to see which contigs are connected to each other. Read pair information is used to connect two contigs to each other.
 Open program Bandage and import file `assembly-graph.fastg` and `draw graph`. This is automatically produced by the spades assembler 
-Example for library `909_A`
+Example for library `909_A`:
 ![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
 
 Use [MetaBat](https://bitbucket.org/berkeleylab/metabat) for automated minning

@@ -1,8 +1,29 @@
 During the assembly session we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
 
 To visualize the assembly we have created in a coverage-GC plot, we will use [gblite](https://kbseah.github.io/gbtlite/).
+--> see differences between pure symbiont and mix
 
+Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/)
+Open program Bandage and import `assembly-graph.fastg`. This is automatically produced by the spades assembler 
+909_A
+
+metabat
+make depth file:
+... 
+run metabat
+...
+
+grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames
+
+visualize: covstats file -> gbtools
+marker genes --> gbtools
+bandage bin
 
 
 assign marker genes
 perl /home/ansorge/programs/Phyla_AMPHORA-master/Scripts/MarkerScanner.pl -Phylum 3 -DNA ../scaffolds.fasta
+perl /home/ansorge/programs/Phyla_AMPHORA-master/Scripts/MarkerAlignTrim.pl -OutputFormat phylip -WithReference
+perl /home/ansorge/programs/Phyla_AMPHORA-master/Scripts/Phylotyping.pl -CPUs 20 > phylotype.result
+perl ~/programs/genome-bin-tools-master/parse_phylotype_result.pl -p phylotype.result > phylotype.result.parsed
+
+perl ~/programs/genome-bin-tools-master/get_ssu_for_genome_bin_tools.pl -d /opt/extern/bremen/symbiosis/tools_HGV/phyloFlash/132/SILVA_SSU.noLSU.masked.trimmed.NR99.fixed.fasta -c 20 -a ../scaffolds.fasta -o rRNA_909_A

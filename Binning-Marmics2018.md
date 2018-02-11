@@ -34,10 +34,8 @@ Use [MetaBat](https://bitbucket.org/berkeleylab/metabat) for automated minning
 
 `grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames`
 
-visualize: covstats file -> gbtools
-marker genes --> gbtools
-bandage bin
 
+**OPTIONAL manual binning and visualization with gbtools**
 
 assign marker genes
 perl /home/ansorge/programs/Phyla_AMPHORA-master/Scripts/MarkerScanner.pl -Phylum 3 -DNA ../scaffolds.fasta

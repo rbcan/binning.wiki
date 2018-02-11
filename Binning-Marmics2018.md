@@ -114,8 +114,9 @@ Import and visualize bins:
 
     bin5.contigNames <- scan(file="/home/ransorge/teaching/909_A.metabat.1.contigNames",what=character())
     
-d.bin5 <- gbtbin(shortlist=bin5.contigNames,x=d,slice=NA)
-points(d.bin5,col="green",slice=1)
+    d.bin5 <- gbtbin(shortlist=bin5.contigNames,x=d,slice=NA)
+
+    points(d.bin5,col="green",slice=1)
 
 
 **OPTIONAL: manual binning with gbtools**

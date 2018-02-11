@@ -80,6 +80,7 @@ See [gbtools](https://github.com/kbseah/genome-bin-tools) for details
 
     perl ~/programs/genome-bin-tools-master/get_ssu_for_genome_bin_tools.pl -d path-to-SILVA-DB/SILVA_SSU.noLSU.masked.trimmed.NR99.fixed.fasta -c 20 -a ../scaffolds.fasta -o rRNA_909_A
 
+**open and adapt **
 
 ## Other binning resources
 

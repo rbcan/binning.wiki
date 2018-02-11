@@ -9,6 +9,7 @@ Visualization of your assembly helps you to understand how complex your communit
 To visualize the assembly we have created in a coverage-GC plot, we will use [gblite](https://kbseah.github.io/gbtlite/).
 --> you need the coverage statistics file that you have produced `909_A.covstats.txt`
 
+
 **2. Contig connectivity**
 
 Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/) to see which contigs are connected to each other. Read pair information is used to connect two contigs to each other.
@@ -62,9 +63,68 @@ Now we want to see which contigs were grouped together into separate bins by Met
     grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames
 
 
-## OPTIONAL manual binning and visualization with gbtools
+##  Visualization of bin with gbtools
 
 See [gbtools](https://github.com/kbseah/genome-bin-tools) for details
+
+Log into R
+
+Rstudio or `R` alternatively
+
+Then install required libraries:
+
+    install.packages("/home/ransorge/teaching/R_packages/Rcpp_0.12.15.tar.gz",repos=NULL,type="source")
+
+
+    install.packages("/home/ransorge/teaching/R_packages/ply_1.8.4.tar.gz",repos=NULL,type="source")
+
+    install.packages("/home/ransorge/teaching/R_packages/sp_1.2-7.tar.gz",repos=NULL,type="source")
+
+    install.packages("/home/ransorge/programs/genome-bin-tools/R_source_package/gbtools_2.5.8.tar.gz",repos=NULL,type="source")
+
+Now you you are ready to plot your genome: 
+
+open [gbtools.Rmd](https://github.com/rbcan/binning/blob/master/gbtools.Rmd) **in Rstudio**
+
+or, **if working in R console:**
+
+To load required libraries:
+
+    library(plyr)
+
+    library(sp)
+
+    library(gbtools)
+
+Load coverage-GC file
+
+    d <- gbt(covstats="/home/ransorge/teaching/909_A.covstats.txt")
+
+Plot coverage-GC:
+
+    plot(d)
+
+Import and visualize bins:
+
+    bin5.contigNames <- scan(file="/home/ransorge/teaching/909_A.metabat.1.contigNames",what=character())
+    
+d.bin5 <- gbtbin(shortlist=bin5.contigNames,x=d,slice=NA)
+points(d.bin5,col="green",slice=1)
+
+
+**OPTIONAL: manial binning with gbtools**
+
+Follow data import as before into R or Rstudio.
+
+    d <- gbt(covstats="/home/ransorge/teaching/909_A.covstats.txt")
+
+    plot(d)
+
+for bin selection run the following command and select bin by manual clicking around the region of choise in coverage-GC plot:
+
+    bin1 <- choosebin(d, slice=1, save=TRUE, file="bin1.909_A.list")
+
+
 
 **Use PhylaAmphora to assign marker genes**
 

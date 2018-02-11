@@ -5,7 +5,8 @@ To visualize the assembly we have created in a coverage-GC plot, we will use [gb
 
 Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/)
 Open program Bandage and import `assembly-graph.fastg`. This is automatically produced by the spades assembler 
-909_A
+Example for library `909_A`
+![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
 
 metabat
 make depth file:

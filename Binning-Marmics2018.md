@@ -4,17 +4,20 @@ To visualize the assembly we have created in a coverage-GC plot, we will use [gb
 --> see differences between pure symbiont and mix
 
 Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/)
-Open program Bandage and import `assembly-graph.fastg`. This is automatically produced by the spades assembler 
+Open program Bandage and import file `assembly-graph.fastg` and `draw graph`. This is automatically produced by the spades assembler 
 Example for library `909_A`
 ![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
 
-metabat
-make depth file:
-... 
-run metabat
-...
+Use [MetaBat](https://bitbucket.org/berkeleylab/metabat) for automated minning
 
-grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames
+create depth file:
+`jgi_summarize_bam_contig_depths --outputDepth 909_A.depth.txt 909_A.sort.bam`
+
+run metabat:
+`metabat2 -i ../909_A.119322/scaffolds.fasta -a 909_A.depth.txt -o 909_A.metabat -t 10 -v -m 1500 --unbinned`
+
+extract contig names from created bin for visualization with gbtools
+`grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames`
 
 visualize: covstats file -> gbtools
 marker genes --> gbtools

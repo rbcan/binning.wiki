@@ -124,7 +124,8 @@ for bin selection run the following command and select bin by manual clicking ar
 
     bin1 <- choosebin(d, slice=1, save=TRUE, file="bin1.909_A.list")
 
-
+Example how chosen bin can look:
+![](https://github.com/rbcan/binning/blob/master/bin_choice.png)
 
 **Use PhylaAmphora to assign marker genes**
 

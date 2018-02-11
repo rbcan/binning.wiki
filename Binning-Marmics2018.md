@@ -11,12 +11,15 @@ Example for library `909_A`
 Use [MetaBat](https://bitbucket.org/berkeleylab/metabat) for automated minning
 
 create depth file:
+
 `jgi_summarize_bam_contig_depths --outputDepth 909_A.depth.txt 909_A.sort.bam`
 
 run metabat:
+
 `metabat2 -i ../909_A.119322/scaffolds.fasta -a 909_A.depth.txt -o 909_A.metabat -t 10 -v -m 1500 --unbinned`
 
 extract contig names from created bin for visualization with gbtools
+
 `grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames`
 
 visualize: covstats file -> gbtools

@@ -24,6 +24,7 @@ MetaBat uses tetranucleotide frequencies and abundance information (as inferred 
 **0. Create links to your input files**
 
 `ln -s path-to/909_A.bam ./909_A.bam`
+
 `ln -s path-to/scaffolds.fasta ./909_A.fasta`
 
 **1. create depth file:**

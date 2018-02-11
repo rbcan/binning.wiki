@@ -12,20 +12,28 @@ To visualize the assembly we have created in a coverage-GC plot, we will use [gb
 **2. Contig connectivity**
 
 Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/) to see which contigs are connected to each other. Read pair information is used to connect two contigs to each other.
-Open program Bandage and import file `assembly-graph.fastg` and `draw graph`. This is automatically produced by the spades assembler 
+Open program Bandage and import file `assembly-graph.fastg`, then click `draw graph`. The input file is automatically produced by the spades assembler 
 Example for library `909_A`:
 ![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
 
-Use [MetaBat](https://bitbucket.org/berkeleylab/metabat) for automated minning
+## Automated binning with [MetaBat](https://bitbucket.org/berkeleylab/metabat)
+
+MetaBat uses tetranucleotide frequencies and abundance information (as inferred from read coverage of each contig) to automatically group your contigs into separate bins.
 
 **1. create depth file:**
 
+This file provides coverage information of each contig to the binning tool. To create this file run the following 3 commands:
+
+`samtools sort 909_A.bam -o 909_A.sort.bam`
+`samtools index 909_A.sort.bam`
 `jgi_summarize_bam_contig_depths --outputDepth 909_A.depth.txt 909_A.sort.bam`
 
 `--outputDepth` specifies the output file with coverage information needed for running metabat in step 2
 
 
 **2. run metabat:**
+
+To run the binning tool, using the depth file `909_A.depth.txt` that you have created in step 1, run:
 
 `metabat2 -i ../909_A.119322/scaffolds.fasta -a 909_A.depth.txt -o 909_A.metabat -t 10 -m 1500 --unbinned`
 
@@ -39,6 +47,8 @@ Use [MetaBat](https://bitbucket.org/berkeleylab/metabat) for automated minning
 
 
 **3. extract contig names from created bin for visualization with gbtools**
+
+Now we want to see which contigs were grouped together into separate bins by MetaBat. For the visualization in gbtools we need a list of contigs that belong to each bin. Run the following command on each of your metabat bins to create this list.
 
 `grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames`
 

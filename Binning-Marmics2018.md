@@ -66,6 +66,11 @@ Now we want to see which contigs were grouped together into separate bins by Met
 
 ##  Visualization of bin with gbtools
 
+**Before you do anything you need to delete the # in the beginning of your covstats file:**
+
+`nano 909_A.covstats.txt`
+
+
 See [gbtools](https://github.com/kbseah/genome-bin-tools) for details
 
 Log into R

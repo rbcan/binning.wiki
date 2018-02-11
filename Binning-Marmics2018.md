@@ -69,12 +69,19 @@ perl ~/programs/genome-bin-tools-master/get_ssu_for_genome_bin_tools.pl -d /opt/
 ## Other binning resources
 
 **Binning and visualization
+
 [Blobology](https://github.com/blaxterlab/blobology)
+
 [Differential coverage binning](https://github.com/MadsAlbertsen/multi-metagenome)
+
 [gbtools](https://github.com/kbseah/genome-bin-tools)
 
 **Tools for automated binning
+
 [MetaBat](https://bitbucket.org/berkeleylab/metabat)
+
 [MetaWatt](https://sourceforge.net/projects/metawatt/)
+
 [GroopM](http://ecogenomics.github.io/GroopM/)
+
 [ESOM](https://github.com/tetramerFreqs/Binning)

@@ -112,7 +112,7 @@ d.bin5 <- gbtbin(shortlist=bin5.contigNames,x=d,slice=NA)
 points(d.bin5,col="green",slice=1)
 
 
-**OPTIONAL: manial binning with gbtools**
+**OPTIONAL: manual binning with gbtools**
 
 Follow data import as before into R or Rstudio.
 
@@ -127,22 +127,9 @@ for bin selection run the following command and select bin by manual clicking ar
 Example how chosen bin can look:
 ![](https://github.com/rbcan/binning/blob/master/bin_choice.png)
 
+Further options included in gbtools wiki to improve binning
 **Use PhylaAmphora to assign marker genes**
-
-`perl Phyla_AMPHORA-master/Scripts/MarkerScanner.pl -Phylum 3 -DNA ../scaffolds.fasta`
-
-`perl Phyla_AMPHORA-master/Scripts/MarkerAlignTrim.pl -OutputFormat phylip -WithReference`
-
-`perl Phyla_AMPHORA-master/Scripts/Phylotyping.pl -CPUs 20 > phylotype.result`
-
-`perl enome-bin-tools-master/parse_phylotype_result.pl -p phylotype.result > phylotype.result.parsed`
-
 **extract 16S rRNA info**
-
-    perl ~/programs/genome-bin-tools-master/get_ssu_for_genome_bin_tools.pl -d path-to-SILVA-DB/SILVA_SSU.noLSU.masked.trimmed.NR99.fixed.fasta -c 20 -a ../scaffolds.fasta -o rRNA_909_A
-
-**open and adapt [gbtools.Rmd](https://github.com/rbcan/binning/blob/master/gbtools.Rmd) in Rstudio and run desired sections**
-
 
 ## Other binning resources
 

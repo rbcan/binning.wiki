@@ -37,7 +37,7 @@ This file provides coverage information of each contig to the binning tool. To c
 
 To run the binning tool, using the depth file `909_A.depth.txt` that you have created in step 1, run:
 
- `metabat2 -i ../909_A.119322/scaffolds.fasta -a 909_A.depth.txt -o 909_A.metabat -t 10 -m 1500 --unbinned`
+          `metabat2 -i ../909_A.119322/scaffolds.fasta -a 909_A.depth.txt -o 909_A.metabat -t 10 -m 1500 --unbinned`
 
           `-i` your input assembly file
 

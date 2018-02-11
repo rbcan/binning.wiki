@@ -59,23 +59,31 @@ To run the binning tool, using the depth file `909_A.depth.txt` that you have cr
 
 Now we want to see which contigs were grouped together into separate bins by MetaBat. For the visualization in gbtools we need a list of contigs that belong to each bin. Run the following command on each of your metabat bins to create this list.
 
-    `grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames`
+    grep ">" 909_A.metabat.1.fa | sed 's/>//g' > 909_A.metabat.1.contigNames
 
 
 ## OPTIONAL manual binning and visualization with gbtools
 
-assign marker genes
-perl /home/ansorge/programs/Phyla_AMPHORA-master/Scripts/MarkerScanner.pl -Phylum 3 -DNA ../scaffolds.fasta
-perl /home/ansorge/programs/Phyla_AMPHORA-master/Scripts/MarkerAlignTrim.pl -OutputFormat phylip -WithReference
-perl /home/ansorge/programs/Phyla_AMPHORA-master/Scripts/Phylotyping.pl -CPUs 20 > phylotype.result
-perl ~/programs/genome-bin-tools-master/parse_phylotype_result.pl -p phylotype.result > phylotype.result.parsed
+See [gbtools](https://github.com/kbseah/genome-bin-tools) for details
 
-perl ~/programs/genome-bin-tools-master/get_ssu_for_genome_bin_tools.pl -d /opt/extern/bremen/symbiosis/tools_HGV/phyloFlash/132/SILVA_SSU.noLSU.masked.trimmed.NR99.fixed.fasta -c 20 -a ../scaffolds.fasta -o rRNA_909_A
+**Use PhylaAmphora to assign marker genes**
+
+`perl Phyla_AMPHORA-master/Scripts/MarkerScanner.pl -Phylum 3 -DNA ../scaffolds.fasta`
+
+`perl Phyla_AMPHORA-master/Scripts/MarkerAlignTrim.pl -OutputFormat phylip -WithReference`
+
+`perl Phyla_AMPHORA-master/Scripts/Phylotyping.pl -CPUs 20 > phylotype.result`
+
+`perl enome-bin-tools-master/parse_phylotype_result.pl -p phylotype.result > phylotype.result.parsed`
+
+**extract 16S rRNA info**
+
+    perl ~/programs/genome-bin-tools-master/get_ssu_for_genome_bin_tools.pl -d path-to-SILVA-DB/SILVA_SSU.noLSU.masked.trimmed.NR99.fixed.fasta -c 20 -a ../scaffolds.fasta -o rRNA_909_A
 
 
 ## Other binning resources
 
-**Binning and visualization
+**Binning and visualization**
 
 [Blobology](https://github.com/blaxterlab/blobology)
 
@@ -83,7 +91,7 @@ perl ~/programs/genome-bin-tools-master/get_ssu_for_genome_bin_tools.pl -d /opt/
 
 [gbtools](https://github.com/kbseah/genome-bin-tools)
 
-**Tools for automated binning
+**Tools for automated binning**
 
 [MetaBat](https://bitbucket.org/berkeleylab/metabat)
 

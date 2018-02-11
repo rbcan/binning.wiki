@@ -25,7 +25,9 @@ MetaBat uses tetranucleotide frequencies and abundance information (as inferred 
 This file provides coverage information of each contig to the binning tool. To create this file run the following 3 commands:
 
 `samtools sort 909_A.bam -o 909_A.sort.bam`
+
 `samtools index 909_A.sort.bam`
+
 `jgi_summarize_bam_contig_depths --outputDepth 909_A.depth.txt 909_A.sort.bam`
 
 `--outputDepth` specifies the output file with coverage information needed for running metabat in step 2

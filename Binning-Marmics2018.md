@@ -118,6 +118,16 @@ Import and visualize bins:
 
     points(d.bin5,col="green",slice=1)
 
+Save plot as picture
+
+    png("PATH-TO/bin.909_A.png")
+
+    plot(d)
+
+    points(d.bin5,col="green",slice=1)
+
+    dev.off()
+
 
 **OPTIONAL: manual binning with gbtools**
 
